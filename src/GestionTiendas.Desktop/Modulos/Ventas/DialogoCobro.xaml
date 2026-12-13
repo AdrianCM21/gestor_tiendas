@@ -1,0 +1,35 @@
+<Window x:Class="GestionTiendas.Desktop.Modulos.Ventas.DialogoCobro"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cobrar venta" Width="475" SizeToContent="Height" MaxHeight="650"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" Background="{StaticResource TiendaSuperficie}">
+    <Border Padding="20">
+        <StackPanel>
+            <TextBlock x:Name="Total" FontSize="25" FontWeight="SemiBold" />
+            <StackPanel x:Name="DatosPago" Margin="0,10,0,0">
+                <Label Content="_Medio de pago" Target="{Binding ElementName=Medio}" Padding="0,0,0,4" />
+                <ComboBox x:Name="Medio" DisplayMemberPath="Nombre" SelectionChanged="Medio_SelectionChanged" />
+                <StackPanel x:Name="DatosEfectivo" Margin="0,9,0,0">
+                    <Label Content="Efectivo _recibido" Target="{Binding ElementName=Recibido}" Padding="0,0,0,4" />
+                    <TextBox x:Name="Recibido" TextChanged="Recibido_TextChanged" MaxLength="18" />
+                    <TextBlock x:Name="Vuelto" Margin="0,6,0,0" />
+                </StackPanel>
+            </StackPanel>
+            <StackPanel x:Name="DatosGerente" Margin="0,12,0,0" Visibility="Collapsed">
+                <TextBlock Text="Autorización del Gerente" FontWeight="SemiBold" />
+                <Label Content="_Usuario del Gerente" Target="{Binding ElementName=UsuarioGerente}" Padding="0,6,0,4" />
+                <TextBox x:Name="UsuarioGerente" MaxLength="64" />
+                <Label Content="_Contraseña" Target="{Binding ElementName=ClaveGerente}" Padding="0,6,0,4" />
+                <PasswordBox x:Name="ClaveGerente" />
+            </StackPanel>
+            <TextBlock x:Name="Estado" Margin="0,12,0,0" TextWrapping="Wrap"
+                       Foreground="{StaticResource TiendaTextoSecundario}" AutomationProperties.LiveSetting="Polite" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                <Button x:Name="Cancelar" Content="Volver" Style="{StaticResource TiendaBotonSecundario}"
+                        Click="Cancelar_Click" Margin="0,0,8,0" />
+                <Button x:Name="Confirmar" Content="Confirmar _cobro" IsDefault="True"
+                        Style="{StaticResource TiendaBotonPrincipal}" Click="Confirmar_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

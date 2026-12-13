@@ -1,0 +1,110 @@
+<UserControl x:Class="GestionTiendas.Desktop.Modulos.Ventas.VistaVentas"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="Contenido">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="235" />
+        </Grid.ColumnDefinitions>
+        <DockPanel Grid.ColumnSpan="2" Margin="0,0,0,12">
+            <Button x:Name="ConfigurarUbicacion" DockPanel.Dock="Right" Content="Ubicación de la terminal"
+                    Style="{StaticResource TiendaBotonSecundario}" Click="ConfigurarUbicacion_Click" Visibility="Collapsed" />
+            <Button x:Name="Historial" DockPanel.Dock="Right" Content="Historial" Margin="0,0,8,0"
+                    Style="{StaticResource TiendaBotonSecundario}" Click="Historial_Click" IsEnabled="False" />
+            <StackPanel>
+                <TextBlock Text="Venta de contado" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock x:Name="UbicacionActual" Foreground="{StaticResource TiendaTextoSecundario}" />
+            </StackPanel>
+        </DockPanel>
+
+        <Border x:Name="EditorCarrito" Grid.Row="1" Margin="0,0,12,0" Padding="12" CornerRadius="8" Background="{StaticResource TiendaSuperficie}"
+                BorderThickness="1" BorderBrush="{StaticResource TiendaBorde}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="110" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Label Content="_Buscar por nombre o código" Target="{Binding ElementName=Busqueda}" Padding="0,0,0,4" />
+                <DockPanel Grid.Row="1">
+                    <Button Content="_Buscar" DockPanel.Dock="Right" Margin="6,0,0,0"
+                            Style="{StaticResource TiendaBotonSecundario}" Click="Buscar_Click" />
+                    <TextBox x:Name="Busqueda" KeyDown="Busqueda_KeyDown" MaxLength="256" />
+                </DockPanel>
+                <DockPanel Grid.Row="2" Margin="0,8,0,0">
+                    <Button Content="_Agregar" DockPanel.Dock="Right" VerticalAlignment="Top" Margin="6,0,0,0"
+                            Style="{StaticResource TiendaBotonSecundario}" Click="Agregar_Click" />
+                    <ListBox x:Name="Resultados" DisplayMemberPath="Texto" MouseDoubleClick="Agregar_Click"
+                             AutomationProperties.Name="Resultados de productos" />
+                </DockPanel>
+                <TextBlock Grid.Row="3" Text="Carrito" Margin="0,12,0,5" FontWeight="SemiBold" />
+                <ListBox x:Name="Carrito" Grid.Row="4" DisplayMemberPath="Texto" SelectionChanged="Carrito_SelectionChanged"
+                         AutomationProperties.Name="Productos del carrito" />
+                <Grid x:Name="EditarLinea" Grid.Row="5" Margin="0,8,0,0" IsEnabled="False">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,6,0">
+                        <Label Content="_Cantidad" Target="{Binding ElementName=Cantidad}" Padding="0,0,0,4" />
+                        <TextBox x:Name="Cantidad" MaxLength="23" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,6,0">
+                        <Label Content="_Descuento %" Target="{Binding ElementName=DescuentoLinea}" Padding="0,0,0,4" />
+                        <TextBox x:Name="DescuentoLinea" MaxLength="6" />
+                    </StackPanel>
+                    <Button Grid.Column="2" VerticalAlignment="Bottom" Content="Aplicar" Margin="0,0,6,0"
+                            Style="{StaticResource TiendaBotonSecundario}" Click="AplicarLinea_Click" />
+                    <Button Grid.Column="3" VerticalAlignment="Bottom" Content="Quitar"
+                            Style="{StaticResource TiendaBotonSecundario}" Click="Quitar_Click" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Grid.Column="1" Padding="12" CornerRadius="8" Background="{StaticResource TiendaSuperficie}"
+                BorderThickness="1" BorderBrush="{StaticResource TiendaBorde}">
+            <DockPanel>
+                <Button x:Name="Cobrar" DockPanel.Dock="Bottom" Content="_Cobrar" Style="{StaticResource TiendaBotonPrincipal}"
+                        IsEnabled="False" Click="Cobrar_Click" />
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <Label Content="Descuento _general %" Target="{Binding ElementName=DescuentoGeneral}" Padding="0,0,0,4" />
+                        <DockPanel x:Name="EditorDescuento" Margin="0,0,0,16">
+                            <Button DockPanel.Dock="Right" Content="Aplicar" Margin="6,0,0,0"
+                                    Style="{StaticResource TiendaBotonSecundario}" Click="AplicarGeneral_Click" />
+                            <TextBox x:Name="DescuentoGeneral" MaxLength="6" Text="0" />
+                        </DockPanel>
+                        <TextBlock x:Name="Subtotal" Text="Subtotal   Gs. 0" Margin="0,0,0,8" />
+                        <TextBlock x:Name="Descuento" Text="Descuento   Gs. 0" Margin="0,0,0,8" />
+                        <TextBlock x:Name="Iva" Text="IVA incluido   Gs. 0" Margin="0,0,0,8" />
+                        <TextBlock x:Name="AjusteRedondeo" Visibility="Collapsed" Margin="0,0,0,8" />
+                        <TextBlock Text="Total" Margin="0,8,0,2" FontWeight="SemiBold" />
+                        <TextBlock x:Name="Total" Text="Gs. 0" FontSize="25" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock x:Name="Autorizacion" Margin="0,8,0,0" TextWrapping="Wrap"
+                                   Foreground="{StaticResource TiendaTextoSecundario}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,8,0,0">
+            <DockPanel x:Name="PanelUbicacion" Visibility="Collapsed" Margin="0,0,0,6">
+                <Button DockPanel.Dock="Right" Content="Guardar ubicación" Margin="6,0,0,0"
+                        Style="{StaticResource TiendaBotonSecundario}" Click="GuardarUbicacion_Click" />
+                <ComboBox x:Name="Ubicaciones" DisplayMemberPath="Nombre" AutomationProperties.Name="Ubicación de la terminal" />
+            </DockPanel>
+            <TextBlock x:Name="Estado" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                       Foreground="{StaticResource TiendaTextoSecundario}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

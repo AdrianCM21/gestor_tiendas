@@ -1,0 +1,134 @@
+<UserControl x:Class="GestionTiendas.Desktop.Modulos.Catalogo.VistaCatalogo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="Contenido">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="4*" />
+            <ColumnDefinition Width="5*" />
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Grid.ColumnSpan="2" Margin="0,0,0,14">
+            <StackPanel DockPanel.Dock="Right" Width="170" Margin="14,0,0,0">
+                <Label Content="_Sección" Target="{Binding ElementName=Seccion}" Padding="0,0,0,3" />
+                <ComboBox x:Name="Seccion" DisplayMemberPath="Nombre" SelectionChanged="Seccion_SelectionChanged"
+                          AutomationProperties.AutomationId="CatalogoSeccion" />
+            </StackPanel>
+            <TextBlock Text="Catálogo y clientes" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </DockPanel>
+
+        <Border Grid.Row="1" Margin="0,0,12,0" Padding="12" CornerRadius="8"
+                Background="{StaticResource TiendaSuperficie}" BorderBrush="{StaticResource TiendaBorde}" BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Label Content="_Buscar ficha" Target="{Binding ElementName=Busqueda}" Padding="0,0,0,4" />
+                <DockPanel Grid.Row="1" Margin="0,0,0,8">
+                    <Button DockPanel.Dock="Right" Content="Buscar" Style="{StaticResource TiendaBotonSecundario}"
+                            Margin="6,0,0,0" Click="Buscar_Click" AutomationProperties.AutomationId="CatalogoBuscar" />
+                    <TextBox x:Name="Busqueda" KeyDown="Busqueda_KeyDown" AutomationProperties.AutomationId="CatalogoBusqueda" />
+                </DockPanel>
+                <ListBox x:Name="Fichas" Grid.Row="2" SelectionChanged="Ficha_SelectionChanged"
+                         BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         AutomationProperties.Name="Fichas del catálogo">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="4,5">
+                                <TextBlock Text="{Binding Nombre}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding Detalle}" Foreground="{StaticResource TiendaTextoSecundario}"
+                                           FontSize="12" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Grid.Column="1" Padding="14" CornerRadius="8"
+                Background="{StaticResource TiendaSuperficie}" BorderBrush="{StaticResource TiendaBorde}" BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <DockPanel Margin="0,0,0,8">
+                    <Button x:Name="Nueva" DockPanel.Dock="Right" Content="_Nueva ficha" Click="Nueva_Click"
+                            Style="{StaticResource TiendaBotonSecundario}" AutomationProperties.AutomationId="CatalogoNueva" />
+                    <TextBlock x:Name="TituloFicha" FontWeight="SemiBold" FontSize="17" VerticalAlignment="Center"
+                               TextWrapping="Wrap" Margin="0,0,8,0" />
+                </DockPanel>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="Formulario">
+                        <Label Content="_Nombre" Target="{Binding ElementName=Nombre}" Padding="0,0,0,3" />
+                        <TextBox x:Name="Nombre" MaxLength="120" AutomationProperties.AutomationId="CatalogoNombre" />
+
+                        <StackPanel x:Name="CamposUbicacion" Margin="0,8,0,0">
+                            <Label Content="Código de _ubicación" Target="{Binding ElementName=CodigoUbicacion}" Padding="0,0,0,3" />
+                            <TextBox x:Name="CodigoUbicacion" MaxLength="40" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="CamposContacto" Margin="0,8,0,0">
+                            <Label Content="_Documento" Target="{Binding ElementName=Documento}" Padding="0,0,0,3" />
+                            <TextBox x:Name="Documento" MaxLength="40" />
+                            <Label Content="_Teléfono" Target="{Binding ElementName=Telefono}" Padding="0,7,0,3" />
+                            <TextBox x:Name="Telefono" MaxLength="40" AutomationProperties.AutomationId="CatalogoTelefono" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="CamposCliente" Margin="0,8,0,0">
+                            <Label Content="_Correo electrónico (opcional)" Target="{Binding ElementName=Correo}" Padding="0,0,0,3" />
+                            <TextBox x:Name="Correo" MaxLength="254" AutomationProperties.AutomationId="CatalogoCorreo" />
+                            <Label Content="_Referencia de dirección" Target="{Binding ElementName=Referencia}" Padding="0,7,0,3" />
+                            <TextBox x:Name="Referencia" MaxLength="240" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="CamposProducto" Margin="0,8,0,0">
+                            <Label Content="Códigos (_uno por línea)" Target="{Binding ElementName=Codigos}" Padding="0,0,0,3" />
+                            <TextBox x:Name="Codigos" AcceptsReturn="True" MinHeight="56" MaxHeight="92"
+                                     VerticalScrollBarVisibility="Auto" AutomationProperties.AutomationId="CatalogoCodigos" />
+                            <Label Content="Cate_goría" Target="{Binding ElementName=Categoria}" Padding="0,7,0,3" />
+                            <ComboBox x:Name="Categoria" DisplayMemberPath="Nombre" SelectedValuePath="Id" MaxDropDownHeight="192"
+                                      AutomationProperties.AutomationId="CatalogoCategoria" />
+                            <Label Content="Unidad de _medida" Target="{Binding ElementName=Unidad}" Padding="0,7,0,3" />
+                            <ComboBox x:Name="Unidad" DisplayMemberPath="Nombre" SelectedValuePath="Valor"
+                                      SelectionChanged="Unidad_SelectionChanged" />
+                            <TextBlock x:Name="DetalleUnidad" Margin="0,4,0,0" TextWrapping="Wrap"
+                                       Foreground="{StaticResource TiendaTextoSecundario}" FontSize="12" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="3*" />
+                                    <ColumnDefinition Width="2*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <Label Content="_Precio con IVA (Gs.)" Target="{Binding ElementName=Precio}" Padding="0,7,0,3" />
+                                    <TextBox x:Name="Precio" MaxLength="18" HorizontalContentAlignment="Right" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <Label Content="_IVA" Target="{Binding ElementName=TasaIva}" Padding="0,7,0,3" />
+                                    <ComboBox x:Name="TasaIva" DisplayMemberPath="Nombre" SelectedValuePath="Valor" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+
+                        <CheckBox x:Name="Activo" Content="Ficha _activa" Margin="0,12,0,6" IsChecked="True" />
+                    </StackPanel>
+                </ScrollViewer>
+                <Button x:Name="Guardar" Grid.Row="2" Content="_Guardar ficha" HorizontalAlignment="Right" Margin="0,8,0,0"
+                        Click="Guardar_Click" Style="{StaticResource TiendaBotonPrincipal}"
+                        AutomationProperties.AutomationId="CatalogoGuardar" />
+            </Grid>
+        </Border>
+
+        <TextBlock x:Name="Estado" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,10,0,0"
+                   Foreground="{StaticResource TiendaTextoSecundario}" TextWrapping="Wrap"
+                   AutomationProperties.LiveSetting="Polite"
+                   AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}" />
+    </Grid>
+</UserControl>

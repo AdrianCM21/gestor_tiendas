@@ -1,0 +1,31 @@
+# Compilaciones .NET y paquetes del instalador
+bin/
+obj/
+/artifacts/
+TestResults/
+
+# Configuración local de IDE y archivos del sistema
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Configuración privada y certificados de firma
+.env
+.env.*
+!.env.example
+!.env.*.example
+appsettings.Local.json
+appsettings.*.local.json
+/instalador/servicio.json
+*.pfx
+*.p12
+
+# Datos y diagnósticos locales
+/pgdata/
+/backups/
+*.dump
+*.log

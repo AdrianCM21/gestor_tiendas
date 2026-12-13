@@ -1,0 +1,6 @@
+{
+  "Urls": "http://127.0.0.1:5184",
+  "ConnectionStrings": {
+    "GestionTiendas": "Host=127.0.0.1;Database=gestion_tiendas;Username=gestion_tiendas;Password=REEMPLAZAR"
+  }
+}

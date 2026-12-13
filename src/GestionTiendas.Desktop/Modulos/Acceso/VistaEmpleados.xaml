@@ -1,0 +1,107 @@
+<UserControl x:Class="GestionTiendas.Desktop.Modulos.Acceso.VistaEmpleados"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource TiendaFondo}" Foreground="{StaticResource TiendaTexto}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel DockPanel.Dock="Left">
+                <TextBlock Text="Empleados y acceso" FontSize="22" FontWeight="SemiBold" />
+                <TextBlock Text="Gestioná fichas de empleados y sus cuentas de Vendedor o Gerente."
+                           Foreground="{StaticResource TiendaTextoSecundario}" Margin="0,2,0,0" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button Content="_Nuevo empleado" Style="{StaticResource TiendaBotonPrincipal}"
+                        Click="NuevoEmpleado_Click" Margin="0,0,8,0"
+                        AutomationProperties.AutomationId="NuevoEmpleado" />
+                <Button Content="_Actualizar" Style="{StaticResource TiendaBotonSecundario}"
+                        Click="Actualizar_Click" />
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.35*" />
+                <ColumnDefinition Width="14" />
+                <ColumnDefinition Width="1*" MinWidth="300" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{StaticResource TiendaSuperficie}"
+                    BorderBrush="{StaticResource TiendaBorde}" BorderThickness="1" CornerRadius="8" Padding="10">
+                <ListView x:Name="ListaEmpleados" SelectionMode="Single"
+                          SelectionChanged="ListaEmpleados_SelectionChanged"
+                          BorderThickness="0" Background="Transparent"
+                          AutomationProperties.AutomationId="ListaEmpleados">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Empleado" Width="160" DisplayMemberBinding="{Binding Nombre}" />
+                            <GridViewColumn Header="Teléfono" Width="105" DisplayMemberBinding="{Binding TelefonoTexto}" />
+                            <GridViewColumn Header="Estado" Width="75" DisplayMemberBinding="{Binding EstadoTexto}" />
+                            <GridViewColumn Header="Usuario" Width="105" DisplayMemberBinding="{Binding UsuarioTexto}" />
+                            <GridViewColumn Header="Rol" Width="85" DisplayMemberBinding="{Binding RolTexto}" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Border>
+
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Background="{StaticResource TiendaSuperficie}"
+                            BorderBrush="{StaticResource TiendaBorde}" BorderThickness="1"
+                            CornerRadius="8" Padding="16" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock x:Name="TituloFicha" Text="Nuevo empleado" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10" />
+                            <Label Content="Nombre completo" Padding="0,2,0,4" Foreground="{StaticResource TiendaTexto}" />
+                            <TextBox x:Name="NombreEmpleado" MinHeight="34" Margin="0,0,0,8"
+                                     AutomationProperties.AutomationId="EmpleadoNombre" />
+                            <Label Content="Teléfono (opcional)" Padding="0,2,0,4" Foreground="{StaticResource TiendaTexto}" />
+                            <TextBox x:Name="TelefonoEmpleado" MinHeight="34" Margin="0,0,0,8"
+                                     AutomationProperties.AutomationId="EmpleadoTelefono" />
+                            <CheckBox x:Name="EmpleadoActivo" Content="Empleado activo" IsChecked="True" Margin="0,4,0,12" />
+                            <Button x:Name="GuardarFicha" Content="_Guardar ficha"
+                                    Style="{StaticResource TiendaBotonPrincipal}"
+                                    HorizontalAlignment="Left" Click="GuardarFicha_Click"
+                                    AutomationProperties.AutomationId="GuardarEmpleado" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="PanelCuenta" Background="{StaticResource TiendaSuperficie}"
+                            BorderBrush="{StaticResource TiendaBorde}" BorderThickness="1"
+                            CornerRadius="8" Padding="16" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock x:Name="TituloCuenta" Text="Cuenta de acceso" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10" />
+                            <Label Content="Nombre de usuario" Padding="0,2,0,4" Foreground="{StaticResource TiendaTexto}" />
+                            <TextBox x:Name="NombreUsuario" MinHeight="34" Margin="0,0,0,8"
+                                     AutomationProperties.AutomationId="CuentaUsuario" />
+                            <Label Content="Rol" Padding="0,2,0,4" Foreground="{StaticResource TiendaTexto}" />
+                            <ComboBox x:Name="RolCuenta" MinHeight="34" Margin="0,0,0,8"
+                                      AutomationProperties.AutomationId="CuentaRol">
+                                <ComboBoxItem Content="Vendedor" Tag="vendedor" IsSelected="True" />
+                                <ComboBoxItem Content="Gerente" Tag="gerente" />
+                            </ComboBox>
+                            <Label x:Name="EtiquetaContrasena" Content="Contraseña (mínimo 8 caracteres)"
+                                   Padding="0,2,0,4" Foreground="{StaticResource TiendaTexto}" />
+                            <PasswordBox x:Name="ContrasenaCuenta" MinHeight="34" Margin="0,0,0,8"
+                                         AutomationProperties.AutomationId="CuentaContrasena" />
+                            <CheckBox x:Name="CuentaActiva" Content="Cuenta activa" IsChecked="True" Margin="0,4,0,12" />
+                            <Button x:Name="GuardarCuenta" Content="Guardar _cuenta"
+                                    Style="{StaticResource TiendaBotonPrincipal}"
+                                    HorizontalAlignment="Left" Click="GuardarCuenta_Click"
+                                    AutomationProperties.AutomationId="GuardarCuenta" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <TextBlock x:Name="MensajeEstado" Grid.Row="2" Margin="0,10,0,0" TextWrapping="Wrap"
+                   Foreground="{StaticResource TiendaTextoSecundario}"
+                   AutomationProperties.AutomationId="MensajeEmpleados" />
+    </Grid>
+</UserControl>
+

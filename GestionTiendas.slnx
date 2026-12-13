@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GestionTiendas.Contratos/GestionTiendas.Contratos.csproj" />
+    <Project Path="src/GestionTiendas.Desktop/GestionTiendas.Desktop.csproj" />
+    <Project Path="src/GestionTiendas.Servicio/GestionTiendas.Servicio.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GestionTiendas.Integracion/GestionTiendas.Integracion.csproj" />
+  </Folder>
+</Solution>
